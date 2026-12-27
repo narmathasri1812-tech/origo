@@ -14,7 +14,7 @@ export function Assistant({ path }) {
     <div aria-live="polite">
       {!data.length && <p>Ask about scope, technology choices, testing or the next task.</p>}
       {data.map(({id, role, content, model, revision}) => <article key={id}>
-        <strong>{role === 'user' ? 'You' : 'Assistant · ' + model} · Revision {revision}</strong>
+        <strong>{role === 'user' ? 'You' : 'Assistant'} · Revision {revision}</strong>
         {role === 'user' ? <p>{content.question}</p> : <>
           <p>{content.answer}</p>
           <p><strong>Assumptions</strong> · {content.assumptions}</p>

@@ -1,5 +1,5 @@
 .app-main .main-content { padding-bottom:144px }
-.chat-launch { display:flex; align-items:center; flex-direction:column; position:fixed; bottom:72px; right:20px; z-index:9; background:none; border:0; padding:0; border-radius:12px }
+.chat-launch { display:flex; align-items:center; flex-direction:column; position:fixed; bottom:72px; right:20px; z-index:30; background:none; border:0; padding:0; border-radius:12px }
 .chat-launch .palo { filter:drop-shadow(0 3px 4px #25221f30) }
 .chat-launch span { font-size:.8125rem; font-weight:600; padding:5px 12px; background:var(--color-primary); color:var(--color-bg); border-radius:20px }
 .chat-launch:hover span { text-decoration:underline }
@@ -52,3 +52,4 @@
   .chat-choices .button { font-size:.82rem; padding:6px }
   .chat-compose textarea,.chat-window select { font-size:1rem }
 }
+.chat-launch,.chat-heading { touch-action:none; cursor:grab; user-select:none } .chat-launch:active,.chat-heading:active { cursor:grabbing }

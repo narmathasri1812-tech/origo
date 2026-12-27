@@ -126,7 +126,7 @@ export default function Workspace() {
       <ul>{project.features.map((feature, i) => <li key={i}>{feature}</li>)}</ul>
       {project.refinement && <details>
         <summary>Saved refinement · {project.refinement.name}</summary>
-        <p>{project.refinement.model} · {project.refinement.change}</p>
+        <p>{project.refinement.change}</p>
         <p>{project.refinement.data}</p><p>{project.refinement.limitation}</p>
         <p>{project.refinement.validation}</p>
         <ul>{project.refinement.sources.map(s => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a></li>)}</ul>

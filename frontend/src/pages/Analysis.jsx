@@ -18,7 +18,7 @@ function Citations({ ids, sources }) {
 
 function Comparison({ report, sources }) {
   return <>
-    <p>{report.model} · {report.ranked.length} sources compared on this search page.</p>
+    <p>{report.ranked.length} sources compared on this search page.</p>
     {report.model.startsWith('ollama/') && <p className="hint">Review the top matches even if their scores are low. Relevant paraphrases can fall below the provisional cutoff.</p>}
     <details>
       <summary>How to interpret cosine similarity</summary>
@@ -40,7 +40,7 @@ function Comparison({ report, sources }) {
 
 function Assessment({ finding, sources }) {
   return <>
-    <p>{finding.model} · Provisional guidance only. Originality is unverified.</p>
+    <p>Provisional guidance only. Originality is unverified.</p>
     <p>{finding.observation}</p>
     <Citations ids={finding.evidence_ids} sources={sources}/>
     <p><strong>Gap to investigate</strong> · {finding.gap}</p>
@@ -92,9 +92,9 @@ export default function Analysis({ path, search, project, onRevision, searching 
     <section>
       <h2>Similarity</h2>
       <p>{settings.data.remote_embeddings
-        ? 'Comparison sends the project brief and public source excerpts to Gemini for embeddings.'
+        ? 'Comparison sends the project brief and public source excerpts to the AI service for embeddings.'
         : settings.data.embedding_model
-        ? 'Semantic comparison runs locally with ' + settings.data.embedding_model + ' and cosine similarity. Longer texts are averaged across 96-word sections.'
+        ? 'Semantic comparison runs locally using embeddings and cosine similarity.'
         : 'Comparison runs locally using word overlap (TF-IDF) and cosine similarity.'}</p>
       {outdated && <p className="context">The previous analysis used different evidence. Compare this search to update it.</p>}
       <button className="button primary" disabled={disabled} onClick={() => run('similarity')}>
@@ -105,8 +105,8 @@ export default function Analysis({ path, search, project, onRevision, searching 
       <h2>Innovation</h2>
       <p className="context">{settings.data.mock
         ? 'Mock mode · Local templates illustrate possible improvements and ratings. Validate them before making decisions.'
-    : settings.data?.provider === 'ollama' ? "Local AI \u00b7 " + settings.data.model + ". Runs on the app server. Check suggestions before use."
-        : 'Assessment and refinement send the brief, skills, project constraints and up to five evidence excerpts to Gemini.'}</p>
+    : settings.data?.provider === 'ollama' ? "Local AI runs on the app server. Check suggestions before use."
+        : 'Assessment and refinement send the brief, skills, project constraints and up to five evidence excerpts to the AI service.'}</p>
       <button className="button secondary" disabled={disabled} onClick={() => run('innovation', similarity)}>
         {innovation ? 'Reassess innovation' : 'Assess innovation'}</button>
       {innovation && <>
@@ -115,7 +115,7 @@ export default function Analysis({ path, search, project, onRevision, searching 
           {ideas ? 'Regenerate alternatives' : 'Generate alternatives'}</button>
       </>}
       {ideas && <>
-        <p>{ideas.model} · Saving adds the selected feature and plan to a new revision. Search again to update the evidence.</p>
+        <p>Saving adds the selected feature and plan to a new revision. Search again to update the evidence.</p>
         {ideas.alternatives.map((option, n) => <article key={option.feature}>
           <h3>{option.name}</h3>
           <p><strong>Added feature</strong> · {option.feature}</p>

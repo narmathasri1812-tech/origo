@@ -33,3 +33,13 @@
 .catalogue-grid details p,.catalogue-grid details ul { font-size:.875rem; line-height:1.7 }
 .catalogue-footer { padding:8px 20px 20px }
 .catalogue-grid .button { width:100%; margin:0 }
+
+.discover-switch { display:flex; gap:8px; flex-wrap:wrap; border-bottom:1px solid var(--color-border); padding:12px 0 16px; margin-bottom:24px }
+.discover-switch button[aria-pressed=true] { background:var(--color-vanilla); box-shadow:inset 0 -3px var(--color-primary) }
+.discovery > .project-actions:first-child { justify-content:space-between; align-items:center }
+.discovery > .project-actions:first-child h1,.discovery > .project-actions:first-child h2 { margin:0 }
+
+.discovery .saved-project-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 24px; align-items:center }
+.saved-project-row .project-tools { grid-column:2; grid-row:1/3; margin:0; justify-content:flex-end }
+.discovery .saved-project-row p { margin:0 }
+@media(max-width:700px) { .discovery .saved-project-row { grid-template-columns:1fr } .saved-project-row .project-tools { grid-column:1; grid-row:3; justify-content:flex-start } }

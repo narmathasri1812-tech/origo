@@ -127,7 +127,7 @@ export function Documents({ path, project }) {
           <small aria-hidden="true">Markdown · {body.length.toLocaleString()} / 30,000 characters</small>
         </label> : <Reader key={current.id} body={body}/>}
       </div>
-      <p className="doc-note">{new Date(current.created_at).toLocaleString()} · {current.model} · {dirty ? 'Save edits before exporting or changing versions.' : 'Check claims and references before submission.'}</p>
+      <p className="doc-note">{new Date(current.created_at).toLocaleString()} · {dirty ? 'Save edits before exporting or changing versions.' : 'Check claims and references before submission.'}</p>
     </>}
   </section>;
 }

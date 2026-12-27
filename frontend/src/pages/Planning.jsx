@@ -19,8 +19,8 @@ export function usePanel(path) {
   const feedback = <>{busy && <Loading text="Working on your request…"/>}<Feedback error={error}/></>;
   const disclosure = <p className="context">{settings.data?.mock
     ? 'Mock mode · Local templates use your project context. Review suggestions before adopting them.'
-    : settings.data?.provider === 'ollama' ? "Local AI \u00b7 " + settings.data.model + ". Runs on the app server. Check suggestions before use."
-    : 'Generation sends your brief, skills, constraints, current plan and submitted context to Gemini. Remove private information first.'}</p>;
+    : settings.data?.provider === 'ollama' ? "Local AI runs on the app server. Check suggestions before use."
+    : 'Generation sends your brief, skills, constraints, current plan and submitted context to the AI service. Remove private information first.'}</p>;
   return { ...resource, notice: resource.notice || settings.notice, send, busy, feedback, disclosure,
     mock: settings.data?.mock };
 }
@@ -34,7 +34,7 @@ export function Plan({ path, project }) {
     {feedback}
     {data && <>
       {data.revision !== project.version && <p role="status">This plan is outdated. Generate a plan for the current revision.</p>}
-      <p>{data.model} · Revision {data.revision} · Estimated {data.hours} person-hours</p>
+      <p>Revision {data.revision} · Estimated {data.hours} person-hours</p>
       <h3>Scope</h3><p>{data.scope}</p>
       <div className="work-grid">{[['mvp','Minimum viable product'], ['enhancements','Later enhancements']].map(([key,label]) =>
         <div className="work-box" key={key}><h3>{label}</h3><ul>{data[key].map((v,i) => <li key={i}>{v}</li>)}</ul></div>)}</div>
@@ -107,7 +107,7 @@ export function Roadmap({ path }) {
       <Link className="button primary" to="?view=plan">Open plan</Link>
     </div>}
     {!editing && feedback}
-    {!!tasks.length && <p>Roadmap {data.version} · {data.model} · Project revision {data.revision}</p>}
+    {!!tasks.length && <p>Roadmap {data.version} · Project revision {data.revision}</p>}
     {tasks.map((task,i) => <article key={task.id}>
       <p>{task.milestone} · {statuses[task.status]} · {task.priority} priority</p>
       <h3>{i + 1}. {task.title}</h3>

@@ -33,7 +33,7 @@ export function Projects({ compact = false }) {
       <Link className="button primary" to="/discover">Discover projects</Link></div>
     {notice}
     {data?.length === 0 && <p>No saved projects yet. Save an idea from Discover to open its plan, roadmap and documents.</p>}
-    {data?.slice(0, compact ? 3 : undefined).map(p => <article key={p.id}>
+    {data?.slice(0, compact ? 3 : undefined).map(p => <article className="saved-project-row" key={p.id}>
       <h3><Link to={'/projects/' + p.id}>{p.title}</Link></h3>
       <nav className="project-tools" aria-label={'Tools for ' + p.title}>
         <Link to={'/projects/' + p.id + '?view=plan'}><ClipboardList/>Plan</Link>
@@ -47,6 +47,7 @@ export function Projects({ compact = false }) {
 }
 
 export default function Discovery() {
+  const [module,setModule]=useState('recommended');
   const history = useResource('/recommendations');
   const settings = useResource('/discovery/settings');
   const [index, select] = useState(0);
@@ -81,18 +82,23 @@ export default function Discovery() {
   }
   return <section className="discovery ideas">
     <h1>Discover projects</h1>
-    <ProjectCatalogue save={submit} busy={!!busy}/>
+    <nav className="discover-switch" aria-label="Discovery modules">
+      <button className="button secondary" aria-pressed={module==='recommended'} onClick={()=>setModule('recommended')}>Recommended projects</button>
+      <button className="button secondary" aria-pressed={module==='catalogue'} onClick={()=>setModule('catalogue')}>Project catalogue</button>
+    </nav>
+    {module==='catalogue' && <><ProjectCatalogue save={submit} busy={!!busy}/><Feedback error={error}/>{busy && <Loading text={busy}/>}</>}
+    <div hidden={module!=='recommended'}>
     <h2>Recommended projects</h2>
     <p>Ideas based on your skills and interests. <Link to="/profile">Review student profile</Link></p>
     {settings.notice}{history.notice}
     {settings.data && <p className="idea-mode"><Info aria-hidden="true"/>{settings.data.mock
       ? 'Mock mode · Local examples ranked using your profile.'
-    : settings.data?.provider === 'ollama' ? "Local AI \u00b7 " + settings.data.model + ". Runs on the app server. Check suggestions before use."
-      : 'Generating ideas sends skills, interests, goals, SDGs and project constraints to Gemini. Keep personal details out of these fields.'}</p>}
+    : settings.data?.provider === 'ollama' ? "Local AI runs on the app server. Check suggestions before use."
+      : 'Generating ideas sends skills, interests, goals, SDGs and project constraints to the AI service. Keep personal details out of these fields.'}</p>}
     <div className="project-actions">
       <button className="button primary" disabled={!!busy || !settings.data || !history.data} onClick={() => submit()}>Generate ideas</button>
       {batch && <label className="field">Saved suggestions<select value={index} onChange={e => { select(Number(e.target.value)); reset(); }}>
-        {history.data.map((r, n) => <option key={r.id} value={n}>{new Date(r.created_at).toLocaleString()} · {r.model}</option>)}
+        {history.data.map((r, n) => <option key={r.id} value={n}>{new Date(r.created_at).toLocaleString()} · {r.model === 'mock-v1' ? 'Mock suggestions' : 'AI suggestions'}</option>)}
       </select></label>}
     </div>
     {busy && <Loading text={busy}/>}<Feedback error={error}/>
@@ -115,5 +121,6 @@ export default function Discovery() {
       {ideas.map(idea => <IdeaCard key={batch.id + '-' + batch.ideas.indexOf(idea)}
         idea={idea} budget={batch.preferences.budget} busy={!!busy} save={() => submit(idea)}/> )}
     </>}
+    </div>
   </section>;
 }

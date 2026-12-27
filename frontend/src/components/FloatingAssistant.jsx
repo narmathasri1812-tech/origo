@@ -12,6 +12,45 @@ const tools = {
   documents: { label:'Documents', icon:Files, effect:'Save a new draft from the project brief and plan. Earlier versions stay available.' }
 };
 
+function useDrag() {
+  const ref = useRef(null);
+  const drag = useRef(null);
+  const moved = useRef(false);
+  const [position, setPosition] = useState(null);
+  function place(x,y) {
+    const box=ref.current.getBoundingClientRect();
+    setPosition({x:Math.max(0,Math.min(x,window.innerWidth-box.width)),y:Math.max(0,Math.min(y,window.innerHeight-box.height-64))});
+  }
+  useEffect(() => {
+    const resize=()=>{if(position) place(position.x,position.y);};
+    window.addEventListener('resize',resize);
+    return ()=>window.removeEventListener('resize',resize);
+  },[position]);
+  const handlers={
+    onPointerDown:e=>{
+      if(e.button!==0 || e.target.closest('.icon-button')) return;
+      const box=ref.current.getBoundingClientRect();
+      drag.current={x:e.clientX,y:e.clientY,left:box.left,top:box.top};
+      moved.current=false;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    },
+    onPointerMove:e=>{
+      const start=drag.current;
+      if(!start) return;
+      if(Math.hypot(e.clientX-start.x,e.clientY-start.y)>5) moved.current=true;
+      if(moved.current) place(start.left+e.clientX-start.x,start.top+e.clientY-start.y);
+    },
+    onPointerUp:()=>{drag.current=null;},
+    onPointerCancel:()=>{drag.current=null;},
+    onKeyDown:e=>{
+      const delta={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];
+      if(!delta) return;
+      e.preventDefault();const box=ref.current.getBoundingClientRect();place(box.left+delta[0],box.top+delta[1]);
+    }
+  };
+  return {ref,handlers,moved,style:position?{left:position.x,top:position.y,right:'auto',bottom:'auto'}:undefined};
+}
+
 // Only a student's explicit command can propose an action. Model replies are never executed.
 export function command(input) {
   const match = input.trim().match(/^(?:(?:can|could|would) you )?(?:please )?(generate|create|make|build|draft|open|show|view) (?:me )?(?:(?:my|the|a|new|project) )*(plan|roadmap|documents?|documentation|report|profile|dashboard|settings|projects|research|assistant|discover)(?: please)?[.!?]*$/i);
@@ -76,7 +115,7 @@ function Conversation({ project, close, setWorking, visible }) {
       {!data.length && <p>Ask what to work on next, type “open research” or choose something to generate.</p>}
       <div role="log" aria-label="Project conversation">
         {data.map(({id,role,content,revision,model}) => <div key={id} className={'chat-line ' + role}>
-          <small>{role === 'user' ? 'You' : model} · Rev {revision}</small>
+          <small>{role === 'user' ? 'You' : 'Assistant'} · Rev {revision}</small>
           {role === 'user' ? <p>{content.question}</p> : <>
             <p>{content.answer}</p>
             <details><summary>Next steps and checks</summary>
@@ -145,7 +184,8 @@ function ProjectChat({ current, close, visible }) {
 }
 
 export default function FloatingAssistant() {
-  const dialog = useRef(null);
+  const launcher=useDrag(),panel=useDrag();
+  const dialog = panel.ref;
   const current = useMatch('/projects/:id')?.params.id;
   const location = useLocation();
   const [opened, setOpened] = useState(false);
@@ -153,12 +193,12 @@ export default function FloatingAssistant() {
   function close() { dialog.current?.close(); setVisible(false); }
   useEffect(() => { close(); setOpened(false); }, [location.key]);
   return <>
-    <button className="chat-launch" aria-label="Open floating assistant" aria-haspopup="dialog"
-      onClick={() => { setOpened(true); setVisible(true); dialog.current.showModal(); }}>
+    <button ref={launcher.ref} style={launcher.style} {...launcher.handlers} title="Drag to move. Use arrow keys when focused." className="chat-launch" aria-label="Open floating assistant" aria-haspopup="dialog"
+      onClick={() => { if(launcher.moved.current){launcher.moved.current=false;return;} setOpened(true); setVisible(true); dialog.current.showModal(); }}>
       <Mascot size={76}/><span>Ask assistant</span>
     </button>
-    <dialog ref={dialog} className="chat-window" aria-label="Project assistant" onClose={() => setVisible(false)}>
-      <div className="chat-heading"><Mascot size={46} pose="front"/><h2>Project assistant</h2>
+    <dialog ref={dialog} style={panel.style} className="chat-window" aria-label="Project assistant" onClose={() => setVisible(false)}>
+      <div className="chat-heading" {...panel.handlers} tabIndex={0} aria-label="Move assistant. Drag or use arrow keys."><Mascot size={46} pose="front"/><h2>Project assistant</h2>
         <button className="icon-button" aria-label="Minimize assistant" onClick={close}><X/></button>
       </div>
       {opened && <ProjectChat current={current} close={close} visible={visible}/>}
