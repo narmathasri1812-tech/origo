@@ -9,6 +9,10 @@ export class ApiError extends Error {
 }
 
 export async function api(path, { method = 'GET', body } = {}) {
+  if (import.meta.env.VITE_BACKEND_PENDING) {
+    if (path === '/auth/me') return null;
+    throw new ApiError('Accounts and AI are not available yet. Backend setup is in progress.', 503);
+  }
   const controller = new AbortController();
   const generation = /\/(recommendations|similarity|innovation|ideas|plan|roadmap|assistant|documents)$/.test(path);
   const timeout = generation ? 375000 : path.endsWith('/research') ? 24000 : 15000;

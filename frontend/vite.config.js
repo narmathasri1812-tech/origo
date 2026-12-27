@@ -5,6 +5,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
     plugins: [react()],
+    define: { 'import.meta.env.VITE_BACKEND_PENDING': JSON.stringify(env.NETLIFY === 'true' && !env.BACKEND_ORIGIN) },
     server: {
       port: 5173,
       strictPort: true,

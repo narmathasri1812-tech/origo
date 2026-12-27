@@ -180,3 +180,8 @@ Initialized local Git main and intended origin narmathasri1812-tech/origo. Added
 Owner created GitHub origo repository and Netlify account. Initial local commit created with noreply author address. Staged secret scan clean. Push blocked pending GitHub authentication. No hosted deployment verified.
 GitHub recheck still cannot push because Git has no authenticated credential. No GitHub or Netlify connector tools became available. Remote is reachable but upload remains blocked.
 GitHub authentication now works. Verified remote main at b55d952 and successful push with upstream tracking. Repository contains the initial application and hosting configuration. Netlify, Render and Neon have not been provisioned or verified.
+Local startup check: backend already listening on 8000 and returned database connected. Started Vite hidden on 5173. Owner reports Netlify connected, but no Netlify tools are available in this session to inspect its deployment.
+Owner shared Netlify project origooai with deployment in progress. Authenticated dashboard is inaccessible here. Build requires BACKEND_ORIGIN pointing to the real Render backend. Render and Neon provisioning remain unconfirmed.
+
+## Netlify missing backend fix
+Owner supplied failed log. React built successfully but route script required BACKEND_ORIGIN. Build now supports public preview with explicit unavailable account and AI message until origin is configured. Local Vite API behavior unchanged. 12 frontend tests and NETLIFY=true preview build passed. Audit reports five development/test dependency advisories, still unresolved. Hosted full workflow still requires Render and Neon.

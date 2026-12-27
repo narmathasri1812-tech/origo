@@ -55,7 +55,7 @@ A failed migration prevents startup. Review changes before pushing migrations.
 ## 5. Netlify
 
 Import the private GitHub repository. Choose main and the Free plan.
-Use the root netlify.toml settings. Set BACKEND_ORIGIN to
+Use the root netlify.toml settings. Without BACKEND_ORIGIN the build publishes a public preview. Account and AI requests show an explicit setup message. Set BACKEND_ORIGIN to
 https://YOUR_BACKEND.onrender.com without an API path.
 No database password or Gemini key belongs in Netlify.
 VITE_API_BASE_URL is /api/v1 from the configuration.
