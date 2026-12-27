@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ClipboardList, Files, Info, Route } from 'lucide-react';
 import IdeaCard from '../components/IdeaCard';
+import ProjectCatalogue from '../components/ProjectCatalogue';
 import { api } from '../services/api';
 import { sdgLabels } from '../features/profile';
 import { Feedback, Loading } from '../components/Feedback';
@@ -79,7 +80,9 @@ export default function Discovery() {
     finally { setBusy(''); }
   }
   return <section className="discovery ideas">
-    <h1>Recommended projects</h1>
+    <h1>Discover projects</h1>
+    <ProjectCatalogue save={submit} busy={!!busy}/>
+    <h2>Recommended projects</h2>
     <p>Ideas based on your skills and interests. <Link to="/profile">Review student profile</Link></p>
     {settings.notice}{history.notice}
     {settings.data && <p className="idea-mode"><Info aria-hidden="true"/>{settings.data.mock
