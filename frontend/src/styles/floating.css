@@ -1,5 +1,5 @@
 .app-main .main-content { padding-bottom:144px }
-.chat-launch { display:flex; align-items:center; flex-direction:column; position:fixed; bottom:16px; right:20px; z-index:9; background:none; border:0; padding:0; border-radius:12px }
+.chat-launch { display:flex; align-items:center; flex-direction:column; position:fixed; bottom:72px; right:20px; z-index:9; background:none; border:0; padding:0; border-radius:12px }
 .chat-launch .palo { filter:drop-shadow(0 3px 4px #25221f30) }
 .chat-launch span { font-size:.8125rem; font-weight:600; padding:5px 12px; background:var(--color-primary); color:var(--color-bg); border-radius:20px }
 .chat-launch:hover span { text-decoration:underline }
@@ -18,7 +18,7 @@
 @keyframes palo-nod {
   45% { transform:translateY(3px) rotate(-6deg) }
 }
-.chat-window { position:fixed; inset:auto 16px 16px auto; margin:0; color:var(--color-text); background:var(--color-bg); width:min(440px,100% - 32px); max-width:none; max-height:calc(100dvh - 32px); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:16px; box-shadow:0 8px 36px #25221f24; overflow-wrap:anywhere }
+.chat-window { position:fixed; inset:auto 16px 72px auto; margin:0; color:var(--color-text); background:var(--color-bg); width:min(440px,100% - 32px); max-width:none; max-height:calc(100dvh - 88px); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:16px; box-shadow:0 8px 36px #25221f24; overflow-wrap:anywhere }
 .chat-window[open] { display:flex; flex-direction:column; gap:12px }
 .chat-window::backdrop { background:#25221f20 }
 .chat-window svg:not(.palo) { stroke-width:1.5; width:20px; height:20px }
@@ -44,10 +44,10 @@
 .chat-compose button { padding:10px }
 .chat-full { text-align:center; padding:4px }
 @media(max-width:600px) {
-  .chat-launch { right:12px; bottom:12px }
+  .chat-launch { right:12px; bottom:72px }
   .chat-launch .palo { width:62px; height:62px }
   .chat-launch span { display:none }
-  .chat-window { inset:auto 0 0; width:100%; max-height:100dvh; padding:12px 12px max(12px,env(safe-area-inset-bottom)); border-radius:12px 12px 0 0 }
+  .chat-window { inset:auto 0 64px; width:100%; max-height:calc(100dvh - 64px); padding:12px 12px max(12px,env(safe-area-inset-bottom)); border-radius:12px 12px 0 0 }
   .chat-window[open] { gap:8px }
   .chat-choices .button { font-size:.82rem; padding:6px }
   .chat-compose textarea,.chat-window select { font-size:1rem }

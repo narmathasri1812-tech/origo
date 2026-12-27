@@ -11,10 +11,10 @@ export default function ProjectCatalogue({save,busy}) {
  <label className="field">Search catalogue<input type="search" value={query} onChange={e=>{search(e.target.value);setPage(1);}}/></label>
  <label className="field">Project domain<select value={domain} onChange={e=>{filter(e.target.value);setPage(1);}}><option value="">All domains</option>{[...new Set(catalogue.map(p=>p.domain))].map(d=><option key={d}>{d}</option>)}</select></label>
  </div><p role="status">{rows.length} projects · Page {current} of {pages}</p>
- {rows.slice((current-1)*10,current*10).map(p=><article key={p.id}><h3>{p.title}</h3>
+ <div className="catalogue-grid">{rows.slice((current-1)*10,current*10).map(p=><article key={p.id}><h3>{p.title}</h3>
  <p><Layers size={16} strokeWidth={1.5} aria-hidden="true"/> {p.domain} · {p.difficulty} · SDG {p.sdg}</p>
  <details><summary>Explore project brief</summary><p>{p.abstract}</p><ul>{p.features.map(f=><li key={f}>{f}</li>)}</ul><p>Validate data access, privacy needs and feasibility before adopting this idea.</p></details>
- <button className="button secondary" aria-label={'Save '+p.title} disabled={busy} onClick={()=>save(p)}><Bookmark size={17} strokeWidth={1.5} aria-hidden="true"/>Save project</button></article>)}
+ <button className="button secondary" aria-label={'Save '+p.title} disabled={busy} onClick={()=>save(p)}><Bookmark size={17} strokeWidth={1.5} aria-hidden="true"/>Save project</button></article>)}</div>
  {!rows.length&&<p>No matching projects. Try another topic or domain.</p>}
  <div className="project-actions"><button className="button secondary" disabled={current===1} onClick={()=>setPage(current-1)}>Previous projects</button><button className="button secondary" disabled={current===pages} onClick={()=>setPage(current+1)}>Next projects</button></div>
  </section>;
