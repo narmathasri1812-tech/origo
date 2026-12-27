@@ -185,3 +185,6 @@ Owner shared Netlify project origooai with deployment in progress. Authenticated
 
 ## Netlify missing backend fix
 Owner supplied failed log. React built successfully but route script required BACKEND_ORIGIN. Build now supports public preview with explicit unavailable account and AI message until origin is configured. Local Vite API behavior unchanged. 12 frontend tests and NETLIFY=true preview build passed. Audit reports five development/test dependency advisories, still unresolved. Hosted full workflow still requires Render and Neon.
+Live origooai.netlify.app check returned Netlify 401 edge-access login redirect on homepage and API. Public access is protected by Netlify; application and backend cannot be verified anonymously until visitor access is adjusted.
+Hosted connectivity recheck still returns the static backend-setup message for health and auth/me. Netlify production has not switched to a backend proxy. Need the actual Render URL and BACKEND_ORIGIN in Netlify followed by a new build.
+Verified Render origo-api-m4v1.onrender.com health and database connected. Netlify still serving public preview bundle. Added verified public backend origin to netlify.toml to enable API proxy and login on the next build. No credentials added.
