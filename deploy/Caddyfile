@@ -1,0 +1,21 @@
+{$PROJECTPATH_HOST} {
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		X-Frame-Options DENY
+		Content-Security-Policy "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+	}
+
+	handle /api/* {
+		request_body {
+			max_size 64KiB
+		}
+		reverse_proxy 127.0.0.1:8000
+	}
+
+	handle {
+		root * {$PROJECTPATH_DIST}
+		try_files {path} /index.html
+		file_server
+	}
+}

@@ -1,0 +1,17 @@
+.discovery { max-width: 58rem; overflow-wrap: anywhere; margin-bottom: var(--space-6); }
+.discovery h1 { font-size: 1.875rem; line-height: 1.25; margin: 12px 0; }
+.discovery p, .discovery details, .discovery ul { margin: 8px 0 16px; color: var(--color-text-muted); }
+.discovery strong, .discovery summary { color: var(--color-primary); }
+.discovery summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+.discovery article, .discovery section { padding: 24px 0; border-top: 1px solid var(--color-border); }
+.discovery .context { padding: 16px; border-radius: var(--radius-sm); background: var(--color-vanilla); color: var(--color-text); }
+.project-actions { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 16px 0 24px; }
+.discovery .field { max-width: 100%; font-weight: 600; margin-top: 8px; }
+.discovery .field :is(input,textarea,select) { font-weight: 400; }
+.project-actions .field { flex: 1 1 10rem; }
+.discovery a:not(.button) { text-decoration: underline; text-underline-offset: 3px; }
+.project-tools { display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:12px }
+.discovery .project-tools a:not(.button) { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px; font-weight:600; text-decoration:none; border-radius:var(--radius-sm) }
+.project-tools a:hover { background:var(--color-vanilla); }
+.project-tools svg { width:18px; height:18px; stroke-width:1.5 }
+@media (max-width: 600px) { .project-actions > * { width: 100%; } }

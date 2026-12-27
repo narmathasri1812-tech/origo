@@ -1,0 +1,66 @@
+.discovery.project-workspace { max-width:68rem; container-type:inline-size }
+.project-workspace :is(.work-nav,.work-meta,.work-back,.documents) svg { width:18px; height:18px; stroke-width:1.5 }
+.project-workspace :is(.work-nav a,.work-back,.work-meta span,.doc-index strong,.doc-info) {
+  display:inline-flex; align-items:center; gap:8px;
+}
+.project-workspace a.work-back,.project-workspace .work-nav a:not(.button) { text-decoration:none; font-size:.9rem; font-weight:600 }
+.project-workspace a.work-back:hover { text-decoration:underline }
+.work-back { min-height:36px }
+.work-meta,.work-nav,.doc-head,.doc-tools,.doc-tools > div,.doc-version {
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px;
+}
+.work-meta { gap:8px 20px; font-size:.875rem; color:var(--color-text-muted) }
+.work-nav { margin:20px 0; gap:4px; border-bottom:1px solid var(--color-border) }
+.work-nav a { min-height:48px; padding:8px 14px }
+.work-nav a[aria-current],.work-nav a:hover { background:var(--color-vanilla); border-radius:6px 6px 0 0 }
+.work-nav a[aria-current] { box-shadow:inset 0 -3px var(--color-primary) }
+.discovery .documents { padding:0; border:0 }
+.doc-head,.doc-tools { justify-content:space-between; gap:12px }
+.doc-head > div { flex:1 1 24rem }
+.doc-head .doc-info { margin-top:4px; align-items:flex-start }
+.doc-info .context,.documents .doc-note { margin:0; padding:0; background:none; font-size:.875rem; color:var(--color-text-muted) }
+.doc-info svg { margin-top:2px }
+.doc-version { margin:16px 0; font-size:.875rem; gap:12px }
+.documents select { background:var(--color-bg); border:1px solid var(--color-text-muted); border-radius:6px; padding:8px; min-height:44px; max-width:100% }
+.doc-version select { max-width:calc(100% - 32px) }
+.doc-version strong { color:var(--color-warning) }
+.doc-frame,.doc-empty { border:1px solid var(--color-border); border-radius:var(--radius-md); margin-bottom:12px }
+.doc-empty { margin-top:24px; padding:40px 16px; text-align:center; color:var(--color-primary) }
+.doc-empty svg.lucide { height:36px; width:36px; margin-bottom:12px }
+.doc-tools { padding:12px 16px; border-bottom:1px solid var(--color-border) }
+.documents .button,.documents button:not(.button) { padding:8px 12px; font-size:.875rem }
+.documents button:not(.button) { display:flex; align-items:center; gap:8px; color:var(--color-primary); background:none; min-height:44px; border:0; border-radius:6px }
+.doc-tools button { font-weight:600 }
+.documents button:not(.button):is(:hover,[aria-pressed=true],[aria-current]),.doc-md:hover { background:var(--color-vanilla) }
+.documents button[aria-pressed=true] { box-shadow:inset 0 0 0 1px var(--color-primary) }
+.doc-layout { display:grid; grid-template-columns:14rem minmax(0,1fr) }
+.doc-index { padding:20px 12px; border-right:1px solid var(--color-border); max-height:65vh; overflow:auto }
+.doc-index strong { padding:0 12px 12px }
+.doc-index button { width:100%; text-align:left; line-height:1.4 }
+.doc-index button[aria-current] { font-weight:650; box-shadow:inset 3px 0 var(--color-primary) }
+.doc-index span { font-size:.8125rem; color:var(--color-text-muted); font-variant-numeric:tabular-nums }
+.doc-index select { display:none }
+.doc-paper { padding:32px clamp(16px,4cqw,56px); max-height:65vh; overflow:auto; font-size:1rem; line-height:1.75 }
+.doc-paper h3 { font-size:1.375rem; color:var(--color-primary); letter-spacing:-.02em }
+.doc-paper h4 { margin:24px 0 8px; color:var(--color-primary); font-size:1.125rem; scroll-margin-top:24px }
+.doc-paper h4:first-child { margin-top:0 }
+.doc-paper p,.doc-paper ul { color:var(--color-text); margin:8px 0 }
+.doc-paper ul { padding-left:22px }
+.doc-paper li::marker { color:var(--color-primary) }
+.doc-edit { display:grid; padding:16px; gap:8px }
+.doc-edit textarea { min-width:0; resize:vertical; padding:16px; line-height:1.7; border:1px solid var(--color-text-muted); border-radius:6px }
+.doc-edit small { color:var(--color-text-muted); font-size:.875rem }
+@container (max-width:46rem) {
+  .doc-layout { display:block }
+  .doc-index { border:0; padding:16px 16px 0 }
+  .project-workspace .doc-index strong,.documents .doc-index button,.download-label,.doc-version span:empty { display:none }
+  .doc-version { margin:12px 0 }
+  .work-nav { margin:12px 0 }
+  .project-workspace h1 { font-size:1.625rem; margin:4px 0 8px }
+  .doc-index select { display:block; width:100% }
+  .doc-paper { padding:20px 16px }
+  .work-nav a { padding:8px }
+  .doc-tools { padding:8px; gap:4px }
+  .doc-tools > div { flex:1 1 100%; justify-content:space-between }
+  .doc-tools > div > * { flex:1 1 auto; justify-content:center }
+}

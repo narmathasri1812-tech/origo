@@ -1,0 +1,7 @@
+.work-grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); margin:16px 0; }
+.work-box { min-width:0; border:1px solid var(--color-border); border-radius:var(--radius-md); padding:16px; margin:16px 0; }
+.task-option { display:flex; gap:10px; min-height:44px; align-items:center; }
+.task-option input { accent-color:var(--color-primary); width:18px; height:18px; flex-shrink:0; }
+.discovery pre { white-space:pre-wrap; background:var(--color-vanilla); }
+.discovery .document-text { line-height:1.6; }
+.discovery progress { width:100%; accent-color:var(--color-primary); }

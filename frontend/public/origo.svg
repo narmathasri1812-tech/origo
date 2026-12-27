@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462 462">
+  <defs>
+    <linearGradient id="brand" x1="0%" y1="100%" x2="85%" y2="0%">
+      <stop stop-color="#584738"/>
+      <stop offset=".38" stop-color="#584738"/>
+      <stop offset=".92" stop-color="#B59E7D"/>
+      <stop offset="1" stop-color="#CEC1A8"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#brand)" fill-rule="evenodd" d="M154 0H308A154 154 0 0 1 462 154V308A154 154 0 0 1 308 462H154A154 154 0 0 1 0 308V154A154 154 0 0 1 154 0ZM54 407C-12 341 42 216 136 123C230 30 351 -2 406 53C468 115 418 245 324 335C229 427 111 464 54 407Z"/>
+</svg>

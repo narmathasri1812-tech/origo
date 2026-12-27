@@ -1,0 +1,14 @@
+[build]
+  command = "npm --prefix frontend ci && npm --prefix frontend run build && node scripts/netlify-routes.mjs"
+  publish = "frontend/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  VITE_API_BASE_URL = "/api/v1"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "same-origin"
+    X-Frame-Options = "DENY"
