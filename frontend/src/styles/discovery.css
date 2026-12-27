@@ -16,9 +16,20 @@
 .project-tools svg { width:18px; height:18px; stroke-width:1.5 }
 @media (max-width: 600px) { .project-actions > * { width: 100%; } }
 
-.catalogue-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:16px; align-items:start }
-.discovery .catalogue-grid article { padding:20px; border:1px solid var(--color-border); border-radius:var(--radius-md); background:var(--color-surface); min-width:0 }
-.catalogue-grid h3 { line-height:1.45; min-height:3em }
-.discovery .catalogue-grid article > p { font-size:.875rem; margin:10px 0; line-height:1.6 }
-.catalogue-grid summary { min-height:44px; font-size:.875rem }
-.catalogue-grid .button { width:100%; margin-top:8px }
+
+.catalogue-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:20px; align-items:start }
+.discovery .catalogue-grid article { padding:0; border:1px solid var(--color-tertiary); border-radius:var(--radius-md); background:var(--color-surface); min-width:0; overflow:hidden; transition:border-color .15s }
+.discovery .catalogue-grid article:hover,.discovery .catalogue-grid article:focus-within { border-color:var(--color-primary) }
+.catalogue-top { display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--color-vanilla); border-top:3px solid var(--color-secondary); padding:16px 20px }
+.catalogue-domain { display:flex; align-items:center; gap:9px; color:var(--color-primary); font-size:.875rem; font-weight:650 }
+.catalogue-number { color:var(--color-text-muted); font-size:.8125rem; font-variant-numeric:tabular-nums }
+.catalogue-body { padding:20px 20px 8px }
+.catalogue-grid h3 { color:var(--color-primary); font-size:1.125rem; line-height:1.45; min-height:2.9em; letter-spacing:-.015em }
+.catalogue-meta { display:flex; flex-wrap:wrap; gap:8px 16px; color:var(--color-text-muted); margin:14px 0 8px; font-size:.8125rem }
+.catalogue-meta span { display:inline-flex; align-items:center; gap:6px }
+.catalogue-grid svg { width:18px; height:18px; stroke-width:1.5 }
+.discovery .catalogue-grid details { margin:0; border-top:1px solid var(--color-border) }
+.catalogue-grid summary { min-height:44px; font-size:.875rem; display:list-item; padding:12px 0 }
+.catalogue-grid details p,.catalogue-grid details ul { font-size:.875rem; line-height:1.7 }
+.catalogue-footer { padding:8px 20px 20px }
+.catalogue-grid .button { width:100%; margin:0 }
